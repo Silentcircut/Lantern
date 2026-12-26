@@ -1,6 +1,5 @@
 # Lantern
 Avgeek's Best Friend
-# Lantern
 
 A cozy, low-data ADS-B flight map for Android phones and tablets. No Google Play services, no third-party libraries.
 
