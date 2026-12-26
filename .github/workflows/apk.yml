@@ -25,6 +25,27 @@ jobs:
       - name: Fix catch syntax
         run: sed -i 's/catch (_:/catch (e:/' app/src/main/java/app/lantern/MainActivity.kt
 
+      - name: Add icon
+        run: |
+          mkdir -p app/src/main/res/drawable
+          cat > app/src/main/res/drawable/ic_launcher.xml <<'EOF'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="108dp" android:height="108dp"
+              android:viewportWidth="108" android:viewportHeight="108">
+              <path android:fillColor="#2A2430"
+                  android:pathData="M24,0H84Q108,0 108,24V84Q108,108 84,108H24Q0,108 0,84V24Q0,0 24,0Z"/>
+              <path android:strokeColor="#F3E9DA" android:strokeWidth="4"
+                  android:pathData="M42,29C42,11 66,11 66,29"/>
+              <path android:fillColor="#F3E9DA"
+                  android:pathData="M40,29H68L76,40H32ZM34,82H74L78,92H30Z"/>
+              <path android:fillColor="#FFB86B"
+                  android:pathData="M36,43H72Q78,61 72,79H36Q30,61 36,43Z"/>
+              <path android:fillColor="#2A2430"
+                  android:pathData="M54,48L56.5,52V58L67,64V67L56.5,64L56,70L59,73V75L54,73.5L49,75V73L52,70L51.5,64L41,67V64L51.5,58V52Z"/>
+          </vector>
+          EOF
+          sed -i 's/<application /<application android:icon="@drawable\/ic_launcher" /' app/src/main/AndroidManifest.xml
+
       - name: Build
         run: gradle :app:assembleDebug
 
